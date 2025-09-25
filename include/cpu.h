@@ -121,8 +121,7 @@ static inline uint16_t  get_PC(const Z80_State* cpu)         { return cpu->PC;  
 static inline void      set_SP(Z80_State* cpu, uint16_t v)   { cpu->SP = v;     }
 static inline uint16_t  get_SP(const Z80_State* cpu)         { return cpu->SP;  }
 
-static inline uint8_t   get_A(Z80_State* cpu)                { cpu->A;          }
+static inline uint8_t   get_A(Z80_State* cpu)                { return cpu->A;          }
 static inline void      set_A(Z80_State* cpu, uint16_t v)    { cpu->A = v;      }
-
 
 #endif

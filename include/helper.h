@@ -30,6 +30,7 @@ static inline uint8_t alu_inc(Z80_State* cpu, uint8_t value)
     cpu->F.H = ((value & 0x0F) + 1) > 0x0F;
     cpu->F.PV = (value == 0x7F);
     cpu->F.N = 0;
+    return result;
 }
 
 static inline uint8_t alu_dec(Z80_State* cpu, uint8_t value)
@@ -40,6 +41,7 @@ static inline uint8_t alu_dec(Z80_State* cpu, uint8_t value)
     cpu->F.H = (value & 0x0F) == 0;
     cpu->F.PV = (value == 0x7F);
     cpu->F.N = 1;
+    return result;
 }
 
 
