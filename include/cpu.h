@@ -53,13 +53,15 @@ typedef struct z80_registers {
 } Z80_State;
 
 typedef void (*instruction_handler)(Z80_State*);
-extern instruction_handler z80_opcode_table[256];
+
 
 //Instructions
-void NOP(Z80_State*);
-void LD_rr_nn(Z80_State*);
-void INC_R16(Z80_State*);
+extern int nop(Z80_State*);
+extern int ld_rr_nn(Z80_State*);
+int inc_r16(Z80_State*);
+extern int ld_r16_nn(Z80_State*);
 
+extern instruction_handler z80_opcode_table[256];
 // Main registers getters/setters
 
 // B-C Registers
@@ -112,13 +114,15 @@ static inline void      set__H(Z80_State* cpu, uint8_t v)    { cpu->_HL = (cpu->
 static inline uint8_t   get__L(const Z80_State* cpu)         { return (uint8_t)(cpu->_HL & 0x00FF);                 }
 static inline void      set__L(Z80_State* cpu, uint8_t v)    { cpu->_HL = (cpu->_HL & 0xFF00) | (uint16_t)v;        }
 
-
 // Special Registers
-static inline void      set_PC(Z80_State* cpu, uint16_t v)  { cpu->PC = v;     }
-static inline uint16_t  get_PC(const Z80_State* cpu)        { return cpu->PC;  }
+static inline void      set_PC(Z80_State* cpu, uint16_t v)   { cpu->PC = v;     }
+static inline uint16_t  get_PC(const Z80_State* cpu)         { return cpu->PC;  }
 
-static inline void      set_SP(Z80_State* cpu, uint16_t v)  { cpu->SP = v;     }
-static inline uint16_t  get_SP(const Z80_State* cpu)        { return cpu->SP;  }
+static inline void      set_SP(Z80_State* cpu, uint16_t v)   { cpu->SP = v;     }
+static inline uint16_t  get_SP(const Z80_State* cpu)         { return cpu->SP;  }
+
+static inline uint8_t   get_A(Z80_State* cpu)                { cpu->A;          }
+static inline void      set_A(Z80_State* cpu, uint16_t v)    { cpu->A = v;      }
 
 
 #endif

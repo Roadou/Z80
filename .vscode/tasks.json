@@ -6,7 +6,7 @@
             "type": "shell",
             "command": "cl.exe",
             "args": [
-                "/I", "include",
+                "/I", "include/",
                 "src\\*.c",
                 "/Fe:main.exe"
             ],

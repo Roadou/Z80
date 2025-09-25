@@ -5,55 +5,59 @@
 instruction_handler z80_opcode_table[256];
 
 
-void nop(Z80_State* cpu)
+int nop(Z80_State* cpu)
 {
     printf("NOP\n");
     cpu->PC++;
 }
 
-void ld_rr_nn(Z80_State* cpu)
+
+int ld_rr_nn(Z80_State* cpu)
 {
     uint16_t nn = fetch_word(cpu);
-    uint8_t reg_index = (cpu->opcode >> 4) & 0x03;
-    log_trace("LD_rr_nn, index: %d", reg_index);
+    uint8_t reg_index = (cpu->opcode >> 4) & 0x3;
+    log_trace("LD %d, %d", reg_index, nn);
     switch(reg_index)
     {
         
-        case 0b00: get_BC(cpu);
-                    break;
-        case 0b01: get_DE(cpu);
-                    break;
-        case 0b10: get_HL(cpu);
-                    break;
-        case 0b11: cpu->SP = nn;
-                    break;
+        case 0: set_BC(cpu, nn);
+                break;
+        case 1: set_DE(cpu, nn);
+                break;
+        case 2: set_HL(cpu, nn);
+                break;
+        case 3: set_SP(cpu, nn);
+                break;
     }
     cpu->PC++;
 }
 
-void inc_r16(Z80_State* cpu)
+/// @brief Adds one to a 16 bits register
+int inc_r16(Z80_State* cpu)
 {
 
     uint8_t reg_index = (cpu->opcode >> 4) & 0x03;
     switch(reg_index)
     {
-        case 0b00: 
+        case 0: 
                 set_BC(cpu, get_BC(cpu)+1);
                 break;
-        case 0b01:
+        case 1:
                 set_DE(cpu, get_DE(cpu)+1);
                 break;
-        case 0b10: 
+        case 2: 
                 set_HL(cpu, get_HL(cpu)+1);
                 break;
-        case 0b11: 
+        case 3:
                 set_SP(cpu, get_SP(cpu)+1);
                 break;
     }
     cpu->PC++;
+    return 6;
 }
 
-void inc_r8(Z80_State* cpu)
+/// @brief Adds one to a 8 bits register 
+int inc_r8(Z80_State* cpu)
 {
     uint8_t index = (cpu->opcode >> 3) & 0x7;
     switch(index)
@@ -70,14 +74,29 @@ void inc_r8(Z80_State* cpu)
             uint8_t  val    = cpu_read8(cpu, addr);
 
         }
-        case 7:
-        
-
+        case 7: set_A(cpu, alu_inc(cpu, get_A(cpu))); break;
     }
     
 }
 
-void inc_p_hl(Z80_State* cpu)
+/// @brief loads nn into a 16 bits register (BC, DE, HL, SP)
+int ld_r16_nn(Z80_State* cpu)
+{
+    uint8_t index = (cpu->opcode >> 4) & 0x3;
+    uint16_t nn = fetch_word(cpu->PC+1);
+
+    switch(index)
+    {
+        case 0: set_BC(cpu, nn);    break;
+        case 1: set_DE(cpu, nn);    break;
+        case 2: set_HL(cpu, nn);    break;
+        case 3: set_SP(cpu, nn);    break;
+    }
+    cpu->PC += 2;
+    return 10;
+}
+
+int inc_p_hl(Z80_State* cpu)
 {
 
 }
