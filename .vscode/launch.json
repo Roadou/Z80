@@ -1,0 +1,17 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Launch Z80 Emulator",
+      "type": "cppvsdbg",   // or "cppdbg" if using GCC
+      "request": "launch",
+      "program": "${workspaceFolder}/main.exe",
+      "args": [],
+      "stopAtEntry": false,
+      "cwd": "${workspaceFolder}",
+      "environment": [],
+      "preLaunchTask": "Build",
+      "console": "integratedTerminal"
+    }
+  ]
+}
